@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javascript Drum Kit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="keys">
+        <div data-key="65" class="key">
+            <kbd>A</kbd>
+            <span class="sound">clap</span>
+        </div>
+        <div data-key="83" class="key">
+            <kbd>S</kbd>
+            <span class="sound">hihat</span>
+        </div>
+        <div data-key="68" class="key">
+            <kbd>D</kbd>
+            <span class="sound">kick</span>
+        </div>
+        <div data-key="70" class="key">
+            <kbd>F</kbd>
+            <span class="sound">openhat</span>
+        </div>
+        <div data-key="71" class="key">
+            <kbd>G</kbd>
+            <span class="sound">boom</span>
+        </div>
+        <div data-key="72" class="key">
+            <kbd>H</kbd>
+            <span class="sound">ride</span>
+        </div>
+        <div data-key="74" class="key">
+            <kbd>J</kbd>
+            <span class="sound">snare</span>
+        </div>
+        <div data-key="75" class="key">
+            <kbd>K</kbd>
+            <span class="sound">tom</span>
+        </div>
+        <div data-key="76" class="key">
+            <kbd>L</kbd>
+            <span class="sound">tink</span>
+        </div>
+    </div>
+
+    <audio data-key="65" src="sounds/clap.wav"></audio>
+    <audio data-key="83" src="sounds/hihat.wav"></audio>
+    <audio data-key="68" src="sounds/kick.wav"></audio>
+    <audio data-key="70" src="sounds/openhat.wav"></audio>
+    <audio data-key="71" src="sounds/01 - JavaScript Drum Kit_sounds_boom.wav"></audio>
+    <audio data-key="72" src="sounds/ride.wav"></audio>
+    <audio data-key="74" src="sounds/snare.wav"></audio>
+    <audio data-key="75" src="sounds/tom.wav"></audio>
+    <audio data-key="76" src="sounds/tink.wav"></audio>
+
+    <script>
+        //voici la fonction qui nous permettra de jouer du son
+        function playSound(e){                                                          
+            const audio = document.querySelector(`audio[data-key="${e.keyCode}"]`);         //on recupère d'abord les elements audio avec leur key code correspondant
+            const key = document.querySelector(`.key[data-key="${e.keyCode}"]`);            //on fait la même chose pour les touches
+            console.log(audio);                         //on verifie si les audio correspnodent au HTML
+            if(!audio) return;                          //si oui, on arrête la fonction
+            audio.currentTime = 0;                      //ici, on reinitialise le son à chaque fois on touche sur un bouton peut importe le moment
+            audio.play();                               //la fonction play() nous permet de jouer l'audio
+            key.classList.add('playing');               //la classe CSS .playing nous permet de styliser notre div .key à chaque fois qu'on joue avec les touches existants dans le HTML
+        };
+            
+        //La fonction ci-dessous permet de supprimer la classe playing
+        function removeTransition(e){
+            if(e.propertyName !== 'transform') return;                  //si lorsqu'on lance l'evenment trensitionend on ne trouve pas la propriété transform, alors on arrête la fonction
+            this.classList.remove('playing');                           //sinon, on enlève la classe playing
+        }
+
+
+        const keys = document.querySelectorAll(`.key`);                 //on recupère tous les elements correspondants aux touches et on les associe à des evenements
+        keys.forEach(key =>{
+            key.addEventListener('transitionend', removeTransition);     //cet événement permettra d'enlever la cla .playing à chaque fois que la transition se termine
+        });
+        window.addEventListener('keydown', playSound);                      //Et celui-ci s'active quand on clique sur une touche du clavier
+    </script>
+</body>
+</html>
